@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Optimización de Perfil de Negocio en Google</title>
+    
+    <!-- Google Tag Manager -->
+    <script>
+    // Asegúrate de reemplazar 'GTM-XXXXXX' con tu ID de contenedor de GTM
+    // Pega aquí el snippet de GTM para la sección <head>
+    // Ejemplo:
+    // (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    // new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    // j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    // 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    // })(window,document,'script','dataLayer','GTM-XXXXXX');
+
+    // Inicializar dataLayer si aún no existe
+    window.dataLayer = window.dataLayer || [];
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '566502677541455');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=566502677541455&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Estilos CSS Embebidos -->
+    <style>
+        /* ------------------- */
+        /* VARIABLES Y GLOBALES */
+        /* ------------------- */
+        :root {
+            --color-primario: #4285F4; /* Azul Google */
+            --color-secundario: #34A853; /* Verde Google */
+            --color-fondo: #f8f9fa;
+            --color-texto: #3c4043;
+            --color-borde: #dadce0;
+            --color-blanco: #ffffff;
+            --color-error: #d93025;
+            --color-aviso: #f9ab00;
+            --color-exito: #34a853;
+
+            --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radio-borde: 8px;
+            --transicion-rapida: all 0.2s ease-in-out;
+            
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ------------------- */
+        /* CONTENEDOR PRINCIPAL */
+        /* ------------------- */
+        .quiz-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--color-blanco);
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-suave);
+            overflow: hidden;
+            border: 1px solid var(--color-borde);
+        }
+
+        .quiz-header {
+            padding: 2rem 2.5rem;
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            text-align: center;
+        }
+        
+        .quiz-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        
+        .quiz-header p {
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        
+        .quiz-body {
+            padding: 2rem 2.5rem;
+        }
+
+        /* ------------------- */
+        /* PANTALLAS (INICIO, TEST, RESULTADOS) */
+        /* ------------------- */
+        .screen { display: none; }
+        .screen.active { display: block; }
+        
+        #start-screen {
+            text-align: center; /* Centrar contenido de la pantalla inicial */
+        }
+
+        #start-screen h2 {
+             margin-bottom: 1rem;
+        }
+
+        #start-screen p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 600px; /* Limitar ancho para mejor legibilidad */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #start-screen .tiempo-estimado {
+            display: block;
+            margin-top: 1rem;
+            color: #6c757d;
+        }
+        
+        /* ------------------- */
+        /* BARRA DE PROGRESO */
+        /* ------------------- */
+        .progress-bar-container {
+            margin-bottom: 1rem;
+            text-align: left; /* Resetear alineación para la barra */
+        }
+        
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: var(--color-borde);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            width: 0%;
+            background-color: var(--color-secundario);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Estilos para Título y Descripción del Bloque */
+        #block-title {
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: left; /* Resetear alineación */
+        }
+        #block-description {
+            margin-bottom: 1.5rem;
+            color: #6c757d;
+            font-size: 1rem;
+            border-left: 3px solid var(--color-borde);
+            padding-left: 1rem;
+            text-align: left; /* Resetear alineación */
+        }
+
+
+        /* ------------------- */
+        /* PREGUNTAS Y OPCIONES */
+        /* ------------------- */
+        .question-block {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radio-borde);
+            background-color: #fdfdfd;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            text-align: left; /* Resetear alineación */
+        }
+        
+        .question-block.incomplete {
+            border: 2px solid var(--color-error);
+            box-shadow: 0 0 8px rgba(217, 48, 37, 0.2);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: inline-block;
+            cursor: pointer;
+            border: 1px solid var(--color-borde);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transicion-rapida);
+            background-color: var(--color-blanco);
+        }
+        
+        .option-label:hover {
+            background-color: #f1f3f4;
+            border-color: #aaa;
+        }
+
+        .option-input {
+            display: none;
+        }
+
+        .option-input:checked + .option-label {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            border-color: var(--color-primario);
+        }
+        
+        .option-input:focus-visible + .option-label {
+            outline: 2px solid var(--color-primario);
+            outline-offset: 2px;
+        }
+
+        /* ------------------- */
+        /* TOOLTIPS */
+        /* ------------------- */
+        .tooltip-icon {
+            position: relative;
+            cursor: help;
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-borde);
+            color: var(--color-texto);
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px; /* Aumentar padding */
+            position: absolute;
+            z-index: 10; /* Aumentar z-index */
+            bottom: 130%; /* Ajustar posicionamiento vertical */
+            left: 50%;
+            transform: translateX(-50%); /* Centrar con transform */
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            font-weight: normal;
+            font-style: normal;
+            min-width: 150px; /* Ancho mínimo */
+            max-width: 300px; /* Ancho máximo adaptable */
+            white-space: normal; /* Permitir que el texto fluya */
+        }
+
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .tooltip-icon:hover .tooltip-text, .tooltip-icon:focus .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* ------------------- */
+        /* NAVEGACIÓN Y VALIDACIÓN */
+        /* ------------------- */
+        .validation-message {
+            color: var(--color-error);
+            background-color: rgba(217, 48, 37, 0.05);
+            border: 1px solid rgba(217, 48, 37, 0.2);
+            padding: 1rem;
+            border-radius: var(--radio-borde);
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radio-borde);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transicion-rapida);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+        }
+        .btn-primary:hover { background-color: #3367d6; }
+        
+        .btn-secondary {
+            background-color: var(--color-borde);
+            color: var(--color-texto);
+        }
+        .btn-secondary:hover { background-color: #cdd1d5; }
+        
+        .btn-finish {
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+        }
+        .btn-finish:hover { background-color: #2b9348; }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .navigation-buttons .btn {
+             flex-grow: 1;
+        }
+        
+        @media (min-width: 600px) {
+            .navigation-buttons .btn {
+                flex-grow: 0;
+            }
+        }
+        
+        /* ------------------- */
+        /* PANTALLA DE RESULTADOS */
+        /* ------------------- */
+        .results-summary {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin: 0 auto 1rem auto;
+        }
+
+        .score-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        
+        .score-circle circle {
+            fill: none;
+            stroke-width: 12;
+        }
+        
+        .score-circle .background {
+            stroke: var(--color-borde);
+        }
+        
+        .score-circle .progress {
+            stroke: var(--color-exito);
+            stroke-dasharray: 283; /* 2 * PI * 45 */
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .score-level {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .score-message {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .results-details h3 {
+            border-bottom: 2px solid var(--color-primario);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+            text-align: left; /* Resetear alineación */
+        }
+        
+        .block-breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: var(--radio-borde);
+            margin-bottom: 0.5rem;
+        }
+
+        .block-breakdown-item:nth-child(odd) {
+            background-color: #f1f3f4;
+        }
+        
+        .block-name { font-weight: 600; }
+        .block-score { font-weight: 600; }
+        
+        /* Estilos Recomendaciones Estáticas */
+        #recommendations {
+             text-align: left; /* Resetear alineación */
+        }
+        #recommendations h4 { 
+            margin-top: 1.5em; 
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+         #recommendations ul { 
+            list-style-position: inside; 
+            padding-left: 0; 
+            list-style-type: disc; /* Usar discos para listas */
+            margin-left: 1em;
+        }
+         #recommendations li { 
+            margin-bottom: 0.5rem; 
+        }
+
+        .results-actions {
+            margin-top: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: #f1f3f4;
+            border-radius: var(--radio-borde);
+        }
+        
+        .cta-section p {
+            margin-bottom: 1rem;
+        }
+        
+        /* --- ESTILOS MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--color-blanco);
+            padding: 2rem;
+            border-radius: var(--radio-borde);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: left; /* Resetear alineación */
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #aaa;
+        }
+        .modal-close:hover {
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        /* Estilo para el asterisco */
+        .required-asterisk {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radio-borde);
+            font-size: 1rem;
+        }
+        .required-note {
+             font-size: 0.85rem;
+             color: #6c757d;
+             margin-bottom: 1rem;
+        }
+        #webhook-status {
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        #webhook-status.success { color: var(--color-exito); }
+        #webhook-status.error { color: var(--color-error); }
+        
+        /* ------------------- */
+        /* ESTILOS DE IMPRESIÓN */
+        /* ------------------- */
+        @media print {
+            body {
+                padding: 0;
+                background-color: var(--color-blanco);
+            }
+            .quiz-container {
+                box-shadow: none;
+                border: none;
+                max-width: 100%;
+            }
+            .quiz-header {
+                text-align: left;
+                background-color: transparent;
+                color: var(--color-texto);
+                padding: 1rem 0;
+            }
+            .quiz-header h1 {
+                 font-size: 24pt;
+            }
+            .quiz-body {
+                padding: 0;
+            }
+            #start-screen, #quiz-screen, .results-actions, .cta-section, .quiz-header p, .modal-overlay {
+                display: none !important;
+            }
+            #results-screen {
+                display: block !important;
+            }
+            .results-summary {
+                text-align: left;
+                padding: 1rem;
+                border: 2px solid var(--color-borde);
+            }
+            .score-circle {
+                display: none;
+            }
+            .recommendation {
+                page-break-inside: avoid;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX" <!-- Reemplaza GTM-XXXXXX -->
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <main class="quiz-container">
+        <header class="quiz-header">
+            <h1>Test de Optimización de Perfil de Negocio</h1>
+            <p>Descubre el nivel de optimización de tu perfil en Google y obtén recomendaciones para mejorar.</p>
+        </header>
+
+        <div class="quiz-body">
+
+            <!-- PANTALLA DE INICIO -->
+            <section id="start-screen" class="screen active">
+                <h2>¿Tu Perfil de Google te trae Clientes o los Espanta? ¡Descúbrelo!</h2>
+                <p>Tu perfil de negocio en Google es tu escaparate digital MÁS importante. ¿Está optimizado para atraer miradas, llamadas y visitas? ¿O está incompleto y dando una mala imagen? <br><br><strong>En solo 5-10 minutos</strong>, este test te dará un diagnóstico claro y un <strong>plan de acción personalizado</strong> para convertir tu perfil en un imán de clientes. ¡No esperes más para potenciar tu visibilidad local!</p>
+                <button id="start-btn" class="btn btn-primary">Comenzar Test Ahora</button>
+                <small class="tiempo-estimado">Tiempo estimado: 5-10 minutos.</small>
+            </section>
+
+            <!-- PANTALLA DEL CUESTIONARIO -->
+            <section id="quiz-screen" class="screen">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span id="progress-text">Bloque 1 de X</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-inner" id="progress-bar-inner"></div>
+                    </div>
+                </div>
+
+                <h2 id="block-title"></h2>
+                <p id="block-description"></p>
+                <form id="quiz-form">
+                    <!-- Las preguntas se insertarán aquí dinámicamente -->
+                </form>
+                
+                <div id="validation-message" class="validation-message" style="display: none;"></div>
+
+                <div class="navigation-buttons">
+                    <button id="prev-btn" class="btn btn-secondary">Anterior</button>
+                    <button id="next-btn" class="btn btn-primary">Siguiente</button>
+                </div>
+            </section>
+
+            <!-- PANTALLA DE RESULTADOS -->
+            <section id="results-screen" class="screen">
+                <div class="results-summary">
+                    <div class="score-circle" id="score-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="background" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" id="score-progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <span id="score-text" class="score-text">0%</span>
+                    </div>
+                    <div id="score-level" class="score-level"></div>
+                    <p id="score-message" class="score-message"></p>
+                </div>
+
+                <div class="results-details">
+                    <h3 id="recommendations-title">Recomendaciones Clave</h3>
+                    <div id="recommendations">
+                         <!-- Las recomendaciones estáticas se insertarán aquí -->
+                    </div>
+
+                    <h3 id="breakdown-title">Desglose por Bloque</h3>
+                    <div id="block-breakdown"></div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="reset-btn" class="btn btn-secondary">Reiniciar Test</button>
+                    <button id="export-btn" class="btn btn-secondary">Exportar JSON</button>
+                    <button id="print-btn" class="btn btn-secondary">Imprimir / Guardar PDF</button>
+                </div>
+
+                <div class="cta-section">
+                     <p>¿Quieres un informe detallado con estrategias personalizadas para solucionar los puntos críticos de tu perfil?</p>
+                    <button id="cta-btn" class="btn btn-primary">Solicitar Informe Completo</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- MODAL PARA CAPTURA DE LEADS -->
+    <div id="lead-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button id="modal-close-btn" class="modal-close">&times;</button>
+            <h3>Recibe tu Informe Detallado</h3>
+            <p>Completa tus datos para recibir un análisis completo con estrategias personalizadas basadas en tus resultados.</p>
+            <form id="lead-form">
+                <div class="form-group">
+                    <label for="user-name">Nombre<span class="required-asterisk">*</span></label>
+                    <input type="text" id="user-name" required>
+                </div>
+                 <div class="form-group">
+                    <label for="user-email">Correo Electrónico<span class="required-asterisk">*</span></label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-company">Empresa<span class="required-asterisk">*</span></label>
+                    <input type="text" id="user-company" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-city">Ciudad<span class="required-asterisk">*</span></label>
+                    <input type="text" id="user-city" required>
+                </div>
+                 <p class="required-note"><small><span class="required-asterisk">*</span> Campos obligatorios</small></p>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar y Solicitar Informe</button>
+                <div id="webhook-status"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE ÉXITO -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center;">
+            <button id="success-modal-close-btn" class="modal-close">&times;</button>
+            <h3>¡Informe en Camino!</h3>
+            <p>¡Gracias por completar el test! Hemos recibido tus datos correctamente.</p>
+            <p>En breve, recibirás tu informe detallado con las estrategias personalizadas en tu correo electrónico.</p>
+            <p style="margin-top: 1.5rem; font-weight: 600;">Por favor, revisa tu carpeta de SPAM o "Promociones" si no lo ves en tu bandeja de entrada principal.</p>
+            <button id="success-modal-ok-btn" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">Entendido</button>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Embebido -->
+    <script>
+        // --- INICIO DE LA CONFIGURACIÓN ---
+        
+        // IMPORTANTE: Pega aquí la URL de tu Webhook de Make.com, Zapier, etc.
+        const WEBHOOK_URL = "https://hook.us2.make.com/3phpgrql9i3xh152n1lnglhxj5qwul8l"; 
+
+        const SCORE_THRESHOLDS = {
+            BAJO: 40,
+            MEDIO: 80
+        };
+
+        // Nueva estructura para los detalles de los bloques
+        const blockDetails = {
+            'Identidad': {
+                title: 'Información Esencial y Verificación',
+                description: 'Estos son los datos fundamentales que Google usa para validar y mostrar tu negocio.'
+            },
+            'Horarios': {
+                title: 'Horarios y Disponibilidad',
+                description: 'Informa a tus clientes cuándo pueden encontrarte y evita confusiones.'
+            },
+            'Categorías': {
+                title: 'Categorías y Atributos Específicos',
+                description: 'Detalla qué haces y qué ofreces para atraer a tu cliente ideal.'
+            },
+            'Servicios': {
+                title: 'Productos y Servicios',
+                description: 'Muestra tu catálogo directamente en Google para captar clientes decididos.'
+            },
+            'Contenido': {
+                title: 'Descripción y Contenido de Valor',
+                description: 'Cuenta tu historia, usa palabras clave y convence a los usuarios de que eres la mejor opción.'
+            },
+            'Fotos': {
+                title: 'Contenido Visual: Fotos y Videos',
+                description: 'Una imagen vale más que mil palabras. Muestra la calidad de tu negocio.'
+            },
+            'Publicaciones': {
+                title: 'Novedades y Publicaciones (Posts)',
+                description: 'Mantén tu perfil activo y comunica ofertas, eventos y noticias.'
+            },
+            'Reseñas': {
+                title: 'Gestión de Reseñas y Reputación',
+                description: 'Las opiniones de tus clientes son tu mejor carta de presentación. Interactúa con ellas.'
+            },
+            'Interacción': {
+                title: 'Interacción y Canales de Contacto',
+                description: 'Facilita que los clientes te contacten, pregunten y realicen acciones.'
+            },
+            'Seguimiento': {
+                title: 'Métricas y Mantenimiento',
+                description: 'Mide tu rendimiento y asegúrate de que tu perfil esté siempre al día y libre de errores.'
+            },
+            'Web': {
+                title: 'Sincronización con tu Sitio Web',
+                description: 'Asegura la coherencia entre tu perfil y tu web para potenciar tu SEO local.'
+            }
+        };
+
+        const quizData = [
+             {"id":1, "block":"Identidad", "text":"¿Tu negocio está verificado en Google Business Profile?", "options":["Sí","No","No sé"], "tooltip":"Un perfil no verificado no se muestra completo en Google.", "weight":3},
+            {"id":2, "block":"Identidad", "text":"¿Tienes acceso completo (propietario principal) para gestionar tu perfil?", "options":["Sí","No","No sé"], "tooltip":"Solo el propietario principal puede gestionar todo el perfil.", "weight":3},
+            {"id":3, "block":"Identidad", "text":"¿La dirección de tu negocio está completa y es precisa?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Google necesita la dirección exacta o el área de servicio.", "weight":3},
+            {"id":4, "block":"Identidad", "text":"¿El nombre de tu negocio está configurado exactamente como en la realidad (sin añadir palabras clave extra)?", "options":["Sí","No","No sé"], "tooltip":"Evita añadir palabras clave extra, solo el nombre real del negocio.", "weight":3},
+            {"id":5, "block":"Identidad", "text":"¿El teléfono publicado es un número local válido y activo?", "options":["Sí","No","No sé"], "tooltip":"Un número local mejora la confianza y el SEO.", "weight":3},
+            {"id":6, "block":"Identidad", "text":"¿Has añadido la URL de tu sitio web oficial?", "options":["Sí","No","No sé"], "tooltip":"Conectar tu web oficial aumenta autoridad y tráfico.", "weight":3},
+            {"id":7, "block":"Identidad", "text":"¿Has definido correctamente tu zona de servicio?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Define las áreas donde atiendes para aparecer en búsquedas locales.", "weight":2},
+            {"id":8, "block":"Identidad", "text":"¿La categoría principal refleja exactamente tu actividad principal?", "options":["Sí","No","No sé"], "tooltip":"Google usa tu categoría para mostrarte en búsquedas relevantes.", "weight":3},
+            {"id":9, "block":"Horarios", "text":"¿Has configurado 'Más horarios' para detallar la disponibilidad de servicios específicos (ej. horario de cocina, entregas a domicilio, horario para citas)?", "options":["Sí","No","No sé", "No aplica"], "tooltip":"Permite especificar horarios distintos para diferentes servicios (ej. cocina cierra antes que el bar, o delivery solo por la noche). Ayuda a gestionar expectativas.", "weight":2},
+            {"id":10, "block":"Horarios", "text":"¿Tienes configurados los horarios de atención actualizados?", "options":["Sí","No","No sé"], "tooltip":"Evita clientes molestos al mostrar horarios incorrectos.", "weight":3},
+            {"id":11, "block":"Horarios", "text":"¿Actualizas los horarios especiales en festivos y vacaciones?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Actualizar en festivos mejora experiencia y evita reseñas negativas.", "weight":2},
+            {"id":12, "block":"Horarios", "text":"¿Indicas correctamente cuando tu negocio está “cerrado temporalmente”?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Marca tu estado para no perder posicionamiento si pausas actividades.", "weight":2},
+            {"id":13, "block":"Categorías", "text":"¿Has añadido categorías secundarias relevantes?", "options":["Sí","No","No sé"], "tooltip":"Te ayudan a aparecer en más búsquedas relacionadas.", "weight":2},
+            {"id":14, "block":"Categorías", "text":"¿Has configurado atributos de accesibilidad (entrada, baño, estacionamiento)?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Clientes valoran saber si el acceso es inclusivo.", "weight":1},
+            {"id":15, "block":"Categorías", "text":"¿Has indicado los métodos de pago que aceptas?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Facilita decisiones mostrando cómo pueden pagarte.", "weight":1},
+            {"id":16, "block":"Categorías", "text":"¿Has marcado atributos adicionales relevantes (WiFi, estacionamiento, delivery, etc.)?", "options":["Sí","No","No sé","No aplica"], "tooltip":"WiFi, delivery o estacionamiento pueden ser decisivos para un cliente.", "weight":1},
+            {"id":17, "block":"Servicios", "text":"¿Has añadido una lista de tus principales productos o servicios?", "options":["Sí","No","No sé"], "tooltip":"Mostrar tu catálogo aumenta la visibilidad en búsquedas específicas.", "weight":3},
+            {"id":18, "block":"Servicios", "text":"¿Incluyes descripciones claras y atractivas de tus productos o servicios?", "options":["Sí","No","No sé"], "tooltip":"Explica de forma breve y atractiva lo que ofreces.", "weight":3},
+            {"id":19, "block":"Servicios", "text":"¿Has indicado precios o rangos de precios cuando corresponde?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Transparencia en precios mejora la conversión.", "weight":2},
+            {"id":20, "block":"Servicios", "text":"¿Mantienes actualizado tu catálogo de productos o servicios?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Un catálogo al día da confianza y mejora el SEO local.", "weight":3},
+            {"id":21, "block":"Contenido", "text":"¿Tu perfil incluye una descripción completa del negocio (750 caracteres)?", "options":["Sí","No","No sé"], "tooltip":"Usa los 750 caracteres para contar quién eres.", "weight":3},
+            {"id":22, "block":"Contenido", "text":"¿La descripción incluye palabras clave relevantes de forma natural?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Incluye términos que usan tus clientes al buscarte.", "weight":3},
+            {"id":23, "block":"Contenido", "text":"¿Mencionas tus diferenciadores o ventajas competitivas?", "options":["Sí","No","No sé"], "tooltip":"Explica qué te hace único frente a la competencia.", "weight":2},
+            {"id":24, "block":"Contenido", "text":"¿Has añadido información sobre políticas importantes (devoluciones, garantías, etc.)?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Dar claridad en garantías o devoluciones aumenta confianza.", "weight":1},
+            {"id":25, "block":"Fotos", "text":"¿Tienes un logo de alta calidad como foto de perfil?", "options":["Sí","No","No sé"], "tooltip":"Tu logo es la primera impresión de tu marca.", "weight":3},
+            {"id":26, "block":"Fotos", "text":"¿Has añadido una foto de portada atractiva de tu negocio?", "options":["Sí","No","No sé"], "tooltip":"Una portada atractiva mejora la tasa de clics.", "weight":3},
+            {"id":27, "block":"Fotos", "text":"¿Subes fotos nuevas al menos una vez al mes?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Actualizar fotos muestra que tu negocio está activo.", "weight":3},
+            {"id":28, "block":"Fotos", "text":"¿Tu perfil incluye fotos de calidad del interior, productos o equipo de trabajo?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Interior, productos y equipo transmiten confianza.", "weight":3},
+            {"id":29, "block":"Fotos", "text":"¿Has añadido videos cortos mostrando tu negocio o servicios?", "options":["Sí","No","No sé"], "tooltip":"Los videos atraen más interacción que solo fotos.", "weight":2},
+            {"id":30, "block":"Publicaciones", "text":"¿Publicas contenido al menos una vez por semana?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Google premia perfiles activos y actualizados.", "weight":3},
+            {"id":31, "block":"Publicaciones", "text":"¿Utilizas diferentes tipos de publicaciones (ofertas, eventos, productos)?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Ofertas, eventos y productos mantienen interés.", "weight":2},
+            {"id":32, "block":"Publicaciones", "text":"¿Incluyes llamadas a la acción claras en tus publicaciones?", "options":["Sí","No","No sé"], "tooltip":"Un CTA claro aumenta clics y conversiones.", "weight":2},
+            {"id":33, "block":"Publicaciones", "text":"¿Promocionas fechas especiales o eventos relevantes?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Aprovecha fechas clave para atraer clientes.", "weight":2},
+            {"id":34, "block":"Reseñas", "text":"¿Cuántas reseñas tiene tu negocio en Google?", "options":["0-10","11-50","51-100","100+"], "tooltip":"Más reseñas = más confianza y mejor ranking.", "weight":3},
+            {"id":35, "block":"Reseñas", "text":"¿Cuál es tu calificación promedio?", "options":["Menos de 3 ★","Entre 3 y 4 ★","Más de 4 ★","No sé"], "tooltip":"Una nota alta influye en la decisión de compra.", "weight":3},
+            {"id":36, "block":"Reseñas", "text":"¿Respondes al menos al 90% de las reseñas?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Google valora la interacción con clientes.", "weight":3},
+            {"id":37, "block":"Reseñas", "text":"¿Respondes a las reseñas en menos de 72 horas?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Respuestas rápidas mejoran reputación y ranking.", "weight":3},
+            {"id":38, "block":"Reseñas", "text":"¿Tienes una estrategia para solicitar reseñas de forma ética?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Pedir reseñas éticamente aumenta tu visibilidad.", "weight":3},
+            {"id":39, "block":"Reseñas", "text":"¿Gestionas adecuadamente las reseñas negativas?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Responder bien a críticas mejora percepción de marca.", "weight":3},
+            {"id":40, "block":"Reseñas", "text":"¿Evitas usar respuestas genéricas o plantillas copiadas?", "options":["Sí","No","No sé"], "tooltip":"Respuestas personalizadas generan confianza.", "weight":2},
+            {"id":41, "block":"Reseñas", "text":"¿Recibes reseñas nuevas de manera constante (2-3 por mes)?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Un flujo regular es mejor que muchas de golpe.", "weight":3},
+            {"id":42, "block":"Interacción", "text":"¿Tu perfil ofrece un canal de contacto directo con clientes (ej. WhatsApp, llamada, chat web)?", "options":["Sí","No","No sé"], "tooltip":"Facilita que te escriban o llamen directo.", "weight":3},
+            {"id":43, "block":"Interacción", "text":"¿Gestionas activamente la sección de Preguntas y Respuestas?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Responder dudas evita perder clientes.", "weight":2},
+            {"id":44, "block":"Interacción", "text":"¿Tienes integradas funciones de reserva o pedidos online cuando corresponde?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Agiliza la conversión desde tu perfil.", "weight":2},
+            {"id":45, "block":"Interacción", "text":"¿Has agregado enlaces a tus redes sociales oficiales en el perfil?", "options":["Sí","No","No sé"], "tooltip":"Enlazar redes suma confianza y alcance.", "weight":2},
+            {"id":46, "block":"Seguimiento", "text":"¿Revisas regularmente las métricas de rendimiento de tu perfil?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Las estadísticas muestran qué funciona y qué no.", "weight":3},
+            {"id":47, "block":"Seguimiento", "text":"¿Realizas auditorías periódicas para detectar información desactualizada?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Detectar datos desactualizados evita pérdida de clientes.", "weight":2},
+            {"id":48, "block":"Seguimiento", "text":"¿Reportas o gestionas perfiles duplicados o spam relacionados con tu negocio?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Perfiles duplicados confunden a Google y usuarios.", "weight":2},
+            {"id":49, "block":"Seguimiento", "text":"¿Usas códigos UTM para medir el tráfico desde tu perfil de Google?", "options":["Sí","No","No sé","No aplica"], "tooltip":"Permiten medir el tráfico real desde tu perfil.", "weight":2},
+            {"id":50, "block":"Web", "text":"¿La información de tu sitio web (nombre, dirección, teléfono) coincide exactamente con tu perfil de Google?", "options":["Sí","No","No sé"], "tooltip":"Los datos deben coincidir entre tu web y Google.", "weight":3},
+            {"id":51, "block":"Web", "text":"¿Tu sitio web incluye datos estructurados locales (schema.org)?", "options":["Sí","No","No sé"], "tooltip":"Schema.org ayuda a Google a entender tu negocio.", "weight":3},
+            {"id":52, "block":"Web", "text":"¿Tu web carga rápido y se adapta a móviles?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Velocidad y mobile-friendly impactan en ranking y experiencia.", "weight":3},
+            {"id":53, "block":"Web", "text":"¿Tienes páginas de destino optimizadas para cada servicio o ubicación?", "options":["Sí","Parcial","No","No sé"], "tooltip":"Cada servicio o ubicación merece su propia página.", "weight":3}
+        ];
+        
+        // --- FIN DE LA CONFIGURACIÓN ---
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Objeto central para el estado y los elementos del DOM de la aplicación
+            const app = {
+                screens: {},
+                buttons: {},
+                modalElements: {},
+                quizForm: null,
+                blockTitleEl: null,
+                blockDescriptionEl: null,
+                validationMessageEl: null,
+                progressBar: {},
+                resultsElements: {},
+                // No geminiElements needed anymore
+                currentBlockIndex: 0,
+                userAnswers: {},
+                uniqueBlocks: [...new Set(quizData.map(q => q.block))],
+                TOTAL_BLOCKS: 0,
+                STORAGE_KEY: 'gbpQuizAnswers'
+            };
+            app.TOTAL_BLOCKS = app.uniqueBlocks.length;
+
+            // Inicialización
+            function init() {
+                // Poblar el objeto de la aplicación con elementos del DOM
+                app.screens = {
+                    start: document.getElementById('start-screen'),
+                    quiz: document.getElementById('quiz-screen'),
+                    results: document.getElementById('results-screen')
+                };
+                app.buttons = {
+                    start: document.getElementById('start-btn'),
+                    next: document.getElementById('next-btn'),
+                    prev: document.getElementById('prev-btn'),
+                    reset: document.getElementById('reset-btn'),
+                    export: document.getElementById('export-btn'),
+                    print: document.getElementById('print-btn'),
+                    cta: document.getElementById('cta-btn')
+                };
+                app.modalElements = {
+                    overlay: document.getElementById('lead-modal'),
+                    closeBtn: document.getElementById('modal-close-btn'),
+                    form: document.getElementById('lead-form'),
+                    status: document.getElementById('webhook-status'),
+                    successModal: document.getElementById('success-modal'), // Nuevo
+                    successModalCloseBtn: document.getElementById('success-modal-close-btn'), // Nuevo
+                    successModalOkBtn: document.getElementById('success-modal-ok-btn') // Nuevo
+                };
+                app.quizForm = document.getElementById('quiz-form');
+                app.blockTitleEl = document.getElementById('block-title');
+                app.blockDescriptionEl = document.getElementById('block-description');
+                app.validationMessageEl = document.getElementById('validation-message');
+                app.progressBar = {
+                    inner: document.getElementById('progress-bar-inner'),
+                    text: document.getElementById('progress-text'),
+                    percent: document.getElementById('progress-percent')
+                };
+                app.resultsElements = {
+                    scoreText: document.getElementById('score-text'),
+                    scoreLevel: document.getElementById('score-level'),
+                    scoreMessage: document.getElementById('score-message'),
+                    scoreProgress: document.getElementById('score-progress'),
+                    recommendations: document.getElementById('recommendations'),
+                    blockBreakdown: document.getElementById('block-breakdown'),
+                    recommendationsTitle: document.getElementById('recommendations-title'),
+                    breakdownTitle: document.getElementById('breakdown-title'),
+                    scoreCircle: document.getElementById('score-circle')
+                };
+
+                setupEventListeners();
+                loadFromLocalStorage();
+            }
+
+            function setupEventListeners() {
+                app.buttons.start.addEventListener('click', startQuiz);
+                app.buttons.next.addEventListener('click', handleNext);
+                app.buttons.prev.addEventListener('click', handlePrev);
+                app.buttons.reset.addEventListener('click', resetQuiz);
+                app.buttons.export.addEventListener('click', exportResults);
+                app.buttons.print.addEventListener('click', () => window.print());
+                
+                // GTM Event for CTA Click
+                app.buttons.cta.addEventListener('click', () => {
+                    // Push event to dataLayer before opening modal
+                    window.dataLayer.push({
+                        'event': 'cta_click',
+                        'event_category': 'Lead Generation',
+                        'event_label': 'Solicitar Informe Completo Click' 
+                    });
+                    
+                    // Facebook Pixel Event: User initiated the checkout (form filling) process
+                    if (typeof fbq === 'function') {
+                        fbq('track', 'InitiateCheckout');
+                    }
+
+                    app.modalElements.overlay.classList.add('active');
+                });
+
+                app.modalElements.closeBtn.addEventListener('click', () => app.modalElements.overlay.classList.remove('active'));
+                app.modalElements.form.addEventListener('submit', handleLeadFormSubmit);
+                app.quizForm.addEventListener('change', handleAnswerChange);
+                
+                // Listeners para el nuevo modal de éxito
+                app.modalElements.successModalCloseBtn.addEventListener('click', () => app.modalElements.successModal.classList.remove('active'));
+                app.modalElements.successModalOkBtn.addEventListener('click', () => app.modalElements.successModal.classList.remove('active'));
+            }
+            
+            function showScreen(screenName) {
+                Object.values(app.screens).forEach(screen => screen.classList.remove('active'));
+                app.screens[screenName].classList.add('active');
+            }
+
+            function startQuiz() {
+                // Asegurar que siempre inicie desde el bloque 0
+                app.currentBlockIndex = 0; 
+                showScreen('quiz');
+                renderBlock(app.currentBlockIndex);
+            }
+
+            function renderBlock(blockIndex) {
+                const blockName = app.uniqueBlocks[blockIndex];
+                const details = blockDetails[blockName];
+                const questionsInBlock = quizData.filter(q => q.block === blockName);
+                
+                app.blockTitleEl.textContent = details.title;
+                app.blockDescriptionEl.textContent = details.description;
+                app.quizForm.innerHTML = '';
+                app.validationMessageEl.style.display = 'none';
+
+                questionsInBlock.forEach(question => {
+                    const questionEl = document.createElement('div');
+                    questionEl.className = 'question-block';
+                    questionEl.id = `question-wrapper-${question.id}`;
+                    
+                    let optionsHTML = question.options.map(option => {
+                        const savedAnswer = app.userAnswers[question.id];
+                        const isChecked = savedAnswer === option ? 'checked' : '';
+                        return `
+                            <div class="option-item">
+                                <input type="radio" name="q${question.id}" value="${option}" id="q${question.id}_${option}" class="option-input" ${isChecked}>
+                                <label for="q${question.id}_${option}" class="option-label">${option}</label>
+                            </div>
+                        `;
+                    }).join('');
+
+                    questionEl.innerHTML = `
+                        <div class="question-header">
+                            <p class="question-text">${question.text}</p>
+                            <span class="tooltip-icon">i<span class="tooltip-text">${question.tooltip}</span></span>
+                        </div>
+                        <div class="options-container">${optionsHTML}</div>
+                    `;
+                    app.quizForm.appendChild(questionEl);
+                });
+                
+                updateProgress(blockIndex);
+                updateNavigationButtons(blockIndex);
+            }
+
+            function updateProgress(blockIndex) {
+                const percent = Math.round(((blockIndex + 1) / app.TOTAL_BLOCKS) * 100);
+                app.progressBar.inner.style.width = `${percent}%`;
+                app.progressBar.text.textContent = `Bloque ${blockIndex + 1} de ${app.TOTAL_BLOCKS}`;
+                app.progressBar.percent.textContent = `${percent}%`;
+            }
+
+            function updateNavigationButtons(blockIndex) {
+                app.buttons.prev.style.display = blockIndex === 0 ? 'none' : 'inline-block';
+                if (blockIndex === app.TOTAL_BLOCKS - 1) {
+                    app.buttons.next.textContent = 'Finalizar y ver resultados';
+                    app.buttons.next.classList.add('btn-finish');
+                    app.buttons.next.classList.remove('btn-primary');
+                } else {
+                    app.buttons.next.textContent = 'Siguiente';
+                    app.buttons.next.classList.add('btn-primary');
+                    app.buttons.next.classList.remove('btn-finish');
+                }
+            }
+
+            function validateCurrentBlock() {
+                const blockName = app.uniqueBlocks[app.currentBlockIndex];
+                const questionsInBlock = quizData.filter(q => q.block === blockName);
+                let allAnswered = true;
+
+                questionsInBlock.forEach(question => {
+                    document.getElementById(`question-wrapper-${question.id}`).classList.remove('incomplete');
+                });
+
+                for (const question of questionsInBlock) {
+                    if (!app.userAnswers.hasOwnProperty(question.id)) {
+                        allAnswered = false;
+                        document.getElementById(`question-wrapper-${question.id}`).classList.add('incomplete');
+                    }
+                }
+
+                if (!allAnswered) {
+                    app.validationMessageEl.textContent = '⚠️ Debes responder todas las preguntas de este bloque antes de continuar.';
+                    app.validationMessageEl.style.display = 'block';
+                } else {
+                    app.validationMessageEl.style.display = 'none';
+                }
+
+                return allAnswered;
+            }
+            
+            function handleNext() {
+                if (!validateCurrentBlock()) {
+                    return;
+                }
+
+                if (app.currentBlockIndex < app.TOTAL_BLOCKS - 1) {
+                    app.currentBlockIndex++;
+                    renderBlock(app.currentBlockIndex);
+                    window.scrollTo(0, 0);
+                } else {
+                    calculateAndShowResults();
+                }
+            }
+
+            function handlePrev() {
+                if (app.currentBlockIndex > 0) {
+                    app.currentBlockIndex--;
+                    renderBlock(app.currentBlockIndex);
+                    window.scrollTo(0, 0);
+                }
+            }
+
+            function handleAnswerChange(e) {
+                if (e.target.type === 'radio') {
+                    const questionId = parseInt(e.target.name.replace('q', ''));
+                    app.userAnswers[questionId] = e.target.value;
+                    saveToLocalStorage();
+                    document.getElementById(`question-wrapper-${questionId}`).classList.remove('incomplete');
+                }
+            }
+            
+            function saveToLocalStorage() {
+                localStorage.setItem(app.STORAGE_KEY, JSON.stringify(app.userAnswers));
+            }
+            
+            function loadFromLocalStorage() {
+                const savedData = localStorage.getItem(app.STORAGE_KEY);
+                if (savedData) {
+                    // Cargar respuestas si existen, pero NO establecer el índice del bloque aquí
+                    app.userAnswers = JSON.parse(savedData);
+                } else {
+                    app.userAnswers = {}; // Asegurar que userAnswers esté vacío si no hay datos guardados
+                }
+                 // Asegurar que el índice siempre empiece en 0 al cargar la página
+                app.currentBlockIndex = 0; 
+            }
+            
+            function getScoreValue(answer) {
+                const map = { 'Sí': 1, 'Parcial': 0.5, 'No': 0, 'No sé': 0,
+                    '100+': 1, '51-100': 0.75, '11-50': 0.5, '0-10': 0,
+                    'Más de 4 ★': 1, 'Entre 3 y 4 ★': 0.5, 'Menos de 3 ★': 0
+                };
+                return map[answer] !== undefined ? map[answer] : 0;
+            }
+
+            // Función auxiliar para calcular todos los puntajes
+            function calculateScores() {
+                let totalScore = 0;
+                let maxScore = 0;
+                const blockScores = {};
+                app.uniqueBlocks.forEach(block => {
+                    blockScores[block] = { score: 0, max: 0, percentage: 100, questions: [] };
+                });
+
+                quizData.forEach(question => {
+                    const answer = app.userAnswers[question.id];
+                    if (answer && answer !== 'No aplica') {
+                        const value = getScoreValue(answer);
+                        const weightedScore = value * question.weight;
+                        totalScore += weightedScore;
+                        maxScore += question.weight;
+                        
+                        const block = blockScores[question.block];
+                        block.score += weightedScore;
+                        block.max += question.weight;
+
+                        // Almacenar preguntas con respuestas débiles
+                        if (value < 1) { 
+                            block.questions.push({ text: question.text, answer: answer });
+                        }
+                    }
+                });
+
+                const finalPercentage = maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
+                const blockPercentages = {};
+                for (const blockName in blockScores) {
+                    const block = blockScores[blockName];
+                    const percentage = block.max > 0 ? Math.round((block.score / block.max) * 100) : 100;
+                    block.percentage = percentage;
+                    blockPercentages[blockName] = percentage;
+                }
+
+                return {
+                    overallScore: finalPercentage,
+                    blockScores: blockScores,
+                    blockPercentages: blockPercentages
+                };
+            }
+
+            function calculateAndShowResults() {
+                const totalAnswers = Object.keys(app.userAnswers).length;
+                if (totalAnswers === 0) {
+                    displayResults({ score: 0, totalAnswers: 0, blocks: {} });
+                    window.scrollTo(0, 0);
+                    return;
+                }
+                const scores = calculateScores();
+                const results = {
+                    score: scores.overallScore,
+                    totalAnswers: totalAnswers,
+                    blocks: scores.blockPercentages
+                };
+                displayResults(results);
+                window.scrollTo(0, 0);
+            }
+
+            function displayResults(results) {
+                showScreen('results');
+                const { score, totalAnswers } = results;
+
+                if (totalAnswers === 0) {
+                    app.resultsElements.scoreLevel.textContent = "Sin resultados";
+                    app.resultsElements.scoreMessage.textContent = "No has contestado el test. Por favor responde las preguntas para recibir tu diagnóstico y recomendaciones.";
+                    app.resultsElements.scoreCircle.style.display = 'none';
+                    app.resultsElements.recommendations.innerHTML = ""; // Limpiar recomendaciones
+                    app.resultsElements.blockBreakdown.innerHTML = "";
+                    app.resultsElements.recommendationsTitle.style.display = 'none';
+                    app.resultsElements.breakdownTitle.style.display = 'none';
+                    return;
+                }
+
+                app.resultsElements.scoreCircle.style.display = 'block';
+                app.resultsElements.recommendations.style.display = 'block';
+                app.resultsElements.recommendationsTitle.style.display = 'block';
+                app.resultsElements.breakdownTitle.style.display = 'block';
+
+                const radius = app.resultsElements.scoreProgress.r.baseVal.value;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (score / 100) * circumference;
+                app.resultsElements.scoreProgress.style.strokeDasharray = circumference;
+                app.resultsElements.scoreProgress.style.strokeDashoffset = circumference;
+                setTimeout(() => { app.resultsElements.scoreProgress.style.strokeDashoffset = offset; }, 100);
+
+                app.resultsElements.scoreText.textContent = `${score}%`;
+
+                let level, message, color, recommendationsHTML;
+
+                if (score < SCORE_THRESHOLDS.BAJO) {
+                    level = "Nivel Bajo 🚨";
+                    message = "Alerta: Tu perfil tiene carencias críticas que están afectando tu visibilidad. Es urgente que corrijas estos puntos básicos para empezar a atraer clientes.";
+                    color = 'var(--color-error)';
+                    recommendationsHTML = `
+                        <h4>Acciones Fundamentales Urgentes</h4>
+                        <ul>
+                            <li><strong>Verifica tu negocio:</strong> Es el paso #1. Asegúrate de que Google lo reconoce oficialmente.</li>
+                            <li><strong>Completa la Información Básica:</strong> Nombre exacto, dirección/zona, teléfono local y web deben ser perfectos.</li>
+                            <li><strong>Actualiza Horarios (¡Todos!):</strong> Revisa horarios normales, especiales (festivos) y si aplica, los 'Más horarios'.</li>
+                            <li><strong>Añade Fotos Esenciales:</strong> Sube tu logo y una foto de portada atractiva. Son tu primera impresión.</li>
+                            <li><strong>Solicita tus Primeras Reseñas:</strong> Pide a clientes satisfechos que dejen su opinión.</li>
+                        </ul>`;
+                } else if (score < SCORE_THRESHOLDS.MEDIO) {
+                    level = "Nivel Medio ⚡";
+                    message = "Vas por buen camino. Céntrate en estas áreas para diferenciarte de la competencia y mejorar tu visibilidad.";
+                    color = 'var(--color-aviso)';
+                    recommendationsHTML = `
+                        <h4>Siguientes Pasos para Crecer</h4>
+                        <ul>
+                            <li><strong>Publica Contenido Regularmente:</strong> Usa las 'Publicaciones' (Novedades) semanalmente con ofertas, eventos o noticias. ¡No olvides el CTA!</li>
+                            <li><strong>Responde a TODAS las Reseñas (Rápido):</strong> Agradece las positivas y gestiona las negativas profesionalmente en menos de 72h.</li>
+                            <li><strong>Optimiza Productos/Servicios:</strong> Añade descripciones detalladas, precios (si aplica) y mantenlos actualizados.</li>
+                            <li><strong>Completa Atributos y Categorías Secundarias:</strong> Ayuda a Google y a los usuarios a entender exactamente qué ofreces.</li>
+                            <li><strong>Mejora tu Contenido Visual:</strong> Sube fotos de calidad del interior, exterior, equipo y productos/servicios regularmente. Considera videos cortos.</li>
+                        </ul>`;
+                } else {
+                    level = "Nivel Alto 🎉";
+                    message = "¡Excelente trabajo! Tu perfil es muy competitivo. Mantén la consistencia y explora estas tácticas avanzadas.";
+                    color = 'var(--color-exito)';
+                     recommendationsHTML = `
+                        <h4>Estrategias Avanzadas para Liderar</h4>
+                        <ul>
+                            <li><strong>Monitoriza Métricas con UTMs:</strong> Mide qué tráfico y conversiones vienen exactamente de tu perfil de Google a tu web.</li>
+                            <li><strong>Gestiona Proactivamente P&R:</strong> Añade tú mismo las preguntas más frecuentes con sus respuestas optimizadas.</li>
+                            <li><strong>Implementa Schema Local en tu Web:</strong> Ayuda a Google a entender tu negocio y mostrarlo de forma enriquecida (rich snippets).</li>
+                            <li><strong>Fomenta Reseñas Constantes:</strong> Mantén un flujo regular de nuevas reseñas (2-3 al mes es ideal).</li>
+                            <li><strong>Explora Integraciones:</strong> Si aplica, activa reservas, pedidos online u otras funcionalidades directas desde tu perfil.</li>
+                        </ul>`;
+                }
+                
+                app.resultsElements.scoreLevel.textContent = level;
+                app.resultsElements.scoreMessage.innerHTML = message;
+                app.resultsElements.scoreProgress.style.stroke = color;
+                app.resultsElements.recommendations.innerHTML = recommendationsHTML; // Insertar recomendaciones estáticas
+
+                app.resultsElements.blockBreakdown.innerHTML = Object.entries(results.blocks)
+                    .sort(([, a], [, b]) => a - b)
+                    .map(([name, score]) => `
+                    <div class="block-breakdown-item">
+                        <span class="block-name">${blockDetails[name].title}</span>
+                        <span class="block-score">${score}%</span>
+                    </div>
+                `).join('');
+            }
+            
+            // --- Lead Capture & Webhook ---
+
+            async function handleLeadFormSubmit(event) {
+                event.preventDefault();
+                const form = event.target;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const statusEl = app.modalElements.status;
+                const userName = document.getElementById('user-name').value;
+                const userEmail = document.getElementById('user-email').value;
+                const userCompany = document.getElementById('user-company').value;
+                const userCity = document.getElementById('user-city').value;
+
+                if (WEBHOOK_URL.trim() === "") {
+                    statusEl.textContent = "Error: El Webhook no está configurado.";
+                    statusEl.className = "error";
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                statusEl.textContent = "Enviando...";
+                statusEl.className = "";
+
+                const resultsData = getExportData(); // Obtiene los datos del test
+                const payload = {
+                    name: userName,
+                    email: userEmail,
+                    company: userCompany,
+                    city: userCity,
+                    testResults: resultsData
+                };
+
+                try {
+                    const response = await fetch(WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`El servidor respondió con el estado ${response.status}`);
+                    }
+                    
+                    // GTM Event for successful form submission
+                     window.dataLayer.push({
+                        'event': 'form_submit_success',
+                        'event_category': 'Lead Generation',
+                        'event_label': 'Informe Completo Solicitado',
+                        'user_email': userEmail // Opcional: enviar email como parámetro
+                    });
+
+                    // Facebook Pixel Event: User converted to a Lead
+                    if (typeof fbq === 'function') {
+                        fbq('track', 'Lead', {
+                            content_name: 'Informe Completo Solicitado',
+                            content_category: 'Lead Generation'
+                        });
+                    }
+
+                    // LÓGICA DE ÉXITO MODIFICADA
+                    statusEl.textContent = ""; // Limpiar mensaje de "Enviando..."
+                    app.modalElements.overlay.classList.remove('active'); // Ocultar modal de formulario
+                    app.modalElements.successModal.classList.add('active'); // Mostrar modal de éxito
+                    form.reset();
+                    submitBtn.disabled = false;
+
+
+                } catch (error) {
+                    console.error("Error al enviar al Webhook:", error);
+                    statusEl.textContent = "Error al enviar. Inténtalo de nuevo.";
+                    statusEl.className = "error";
+                    submitBtn.disabled = false;
+                }
+            }
+
+            function getExportData() {
+                 const scores = calculateScores();
+                const desgloseConTitulos = {};
+                for (const blockName in scores.blockPercentages) {
+                    if (blockDetails[blockName]) {
+                        const newTitle = blockDetails[blockName].title;
+                        desgloseConTitulos[newTitle] = scores.blockPercentages[blockName];
+                    }
+                }
+                
+                const respuestasConTexto = {};
+                for (const questionId in app.userAnswers) {
+                    const questionData = quizData.find(q => q.id == questionId);
+                    if (questionData) {
+                        respuestasConTexto[questionId] = {
+                            pregunta: questionData.text,
+                            respuesta: app.userAnswers[questionId]
+                        };
+                    }
+                }
+
+                return {
+                    fecha: new Date().toISOString(),
+                    puntuacionGeneral: scores.overallScore,
+                    desglosePorBloque: desgloseConTitulos,
+                    respuestas: respuestasConTexto // Ahora incluye el texto de la pregunta
+                };
+            }
+            
+            function resetQuiz() {
+                if (window.confirm('¿Estás seguro de que quieres reiniciar el test? Se borrará todo tu progreso.')) {
+                    localStorage.removeItem(app.STORAGE_KEY);
+                    app.userAnswers = {};
+                    app.currentBlockIndex = 0;
+                    showScreen('start');
+                    // Resetear también el área de recomendaciones estáticas si fuera necesario limpiarla explícitamente
+                     app.resultsElements.recommendations.innerHTML = '';
+                     // Ocultar modales si están abiertos
+                     app.modalElements.overlay.classList.remove('active');
+                     app.modalElements.successModal.classList.remove('active');
+                }
+            }
+            
+            function exportResults() {
+                const exportData = getExportData();
+                
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", "resultados_test_gbp.json");
+                document.body.appendChild(downloadAnchorNode);
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+            }
+
+            // Inicializar la aplicación
+            init();
+        });
+    </script>
+</body>
+</html>
+
